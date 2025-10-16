@@ -1,0 +1,31 @@
+<h2>Items — página {{this.page}} de {{@model.meta.total_pages}}</h2>
+
+<ul>
+  {{#each @model as |item|}}
+    <li>
+      <strong>{{item.name}}</strong> — stock: {{item.stock}}
+    </li>
+  {{/each}}
+</ul>
+
+<nav class="pagination" role="navigation" aria-label="Paginación">
+  <button {{on "click" (fn this.goToPage this.page - 1)}} disabled={{eq this.page 1}}>◀ Prev</button>
+
+  {{#if @model.meta.total_pages}}
+    {{#each (range 1 @model.meta.total_pages) as |num|}}
+      <button
+        {{on "click" (fn this.goToPage num)}}
+        class="{{if (is-eq this.page num) "active" ""}}">
+        {{num}}
+      </button>
+    {{/each}}
+  {{/if}}
+
+  <button {{on "click" (fn this.goToPage this.page  1)}} disabled={{eq this.page @model.meta.total_pages}}>Next ▶</button>
+</nav>
+
+<style>
+  /* ejemplo muy simple */
+  .pagination button { margin: 0 4px; padding: 6px 10px; }
+  .pagination .active { background: #2b6cb0; color: white; border-radius: 4px; }
+</style>
